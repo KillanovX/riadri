@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <title>Luiz Riadri – Psicólogo | Terapeuta Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Psicólogo online especialista em dependência química e outros transtornos. Atendimento em português, espanhol e inglês. Agende já!">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== DESIGN TOKENS ===== */
+        :root {
+            --sage: #6B8F71;
+            --sage-light: #8BAF91;
+            --sage-dark: #547A5A;
+            --sand: #B8A590;
+            --sand-light: #D4C8BB;
+            --off-white: #F8F7F4;
+            --white: #FFFFFF;
+            --text: #2D2D2D;
+            --text-heading: #1A1A1A;
+            --text-muted: #6B6B6B;
+            --border: #E8E6E1;
+            --max-w: 1000px;
+            --radius: 12px;
+            --transition: .35s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        /* ===== RESET ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp .8s var(--transition) both;
+        }
+
+        .fade-up-d1 {
+            animation-delay: .1s;
+        }
+
+        .fade-up-d2 {
+            animation-delay: .25s;
+        }
+
+        .fade-up-d3 {
+            animation-delay: .4s;
+        }
+
+        .fade-up-d4 {
+            animation-delay: .55s;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow var(--transition);
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-heading);
+            letter-spacing: -.02em;
+        }
+
+        .nav-logo span {
+            color: var(--sage);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sage);
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--sage);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger (mobile) */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-heading);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        #nav-check {
+            display: none;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 5rem;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(107, 143, 113, .08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 165, 144, .06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            padding: .45rem 1.2rem;
+            border-radius: 100px;
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--sage);
+            letter-spacing: .03em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tag svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--sage);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            line-height: 1.15;
+            color: var(--text-heading);
+            letter-spacing: -.03em;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+            color: var(--sage);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .85rem 2rem;
+            border-radius: 100px;
+            font-size: .9rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--sage);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--sage-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(107, 143, 113, .25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--sage);
+            border: 1.5px solid var(--sage);
+        }
+
+        .btn-outline:hover {
+            background: var(--sage);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-tag {
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: .75rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 300;
+            color: var(--text-heading);
+            letter-spacing: -.02em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .section-title strong {
+            font-weight: 600;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 560px;
+            font-size: .95rem;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header .section-desc {
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--off-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img img {
+            border-radius: var(--radius);
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+        }
+
+        .about-img::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: -12px;
+            width: 60%;
+            height: 60%;
+            border: 2px solid var(--sage-light);
+            border-radius: var(--radius);
+            z-index: -1;
+            opacity: .4;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: .95rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--sage);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: .75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            margin-top: .3rem;
+            display: block;
+        }
+
+        /* ===== SPECIALTIES ===== */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .spec-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.8rem 1.4rem;
+            text-align: center;
+            transition: all var(--transition);
+        }
+
+        .spec-card:hover {
+            border-color: var(--sage-light);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .06);
+        }
+
+        .spec-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(107, 143, 113, .08);
+            border-radius: 12px;
+        }
+
+        .spec-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--sage);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .spec-card h3 {
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--text-heading);
+        }
+
+        /* ===== STEPS ===== */
+        .steps {
+            background: var(--off-white);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: calc(16.67%);
+            right: calc(16.67%);
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: var(--white);
+            border: 2px solid var(--sage);
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--sage);
+            transition: all var(--transition);
+        }
+
+        .step:hover .step-number {
+            background: var(--sage);
+            color: var(--white);
+        }
+
+        .step h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: .5rem;
+        }
+
+        .step p {
+            font-size: .875rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 260px;
+            margin: 0 auto;
+        }
+
+        /* ===== TESTIMONIAL ===== */
+        .testimonial-card {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 3rem 2.5rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--sage-light);
+            line-height: 1;
+            opacity: .4;
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--sage);
+            letter-spacing: .03em;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: var(--off-white);
+        }
+
+        .contact-inner {
+            text-align: center;
+        }
+
+        .contact-langs {
+            display: inline-flex;
+            gap: .5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .lang-badge {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: .35rem .9rem;
+            border-radius: 100px;
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* ===== BOOK ===== */
+        .book {
+            background: var(--off-white);
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .book-cover {
+            position: relative;
+        }
+
+        .book-cover img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .12);
+            transition: transform var(--transition);
+        }
+
+        .book-cover:hover img {
+            transform: translateY(-6px);
+        }
+
+        .book-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .book-content .section-title {
+            margin-bottom: 0;
+        }
+
+        .book-subtitle {
+            font-size: .9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .book-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: .4rem 1rem;
+            border-radius: 100px;
+            font-size: .8rem;
+            color: var(--text-muted);
+            width: fit-content;
+        }
+
+        .book-rating .stars {
+            color: #F5A623;
+            letter-spacing: 1px;
+        }
+
+        .book-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .book-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: .15rem;
+        }
+
+        .book-meta-label {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--text-muted);
+        }
+
+        .book-meta-value {
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--text-heading);
+        }
+
+        .book-desc {
+            color: var(--text-muted);
+            font-size: .95rem;
+            line-height: 1.8;
+        }
+
+        .btn-amazon {
+            background: #FF9900;
+            color: var(--white);
+        }
+
+        .btn-amazon:hover {
+            background: #e68a00;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 153, 0, .3);
+        }
+
+        @media (max-width: 768px) {
+            .book-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .book-cover {
+                max-width: 220px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: var(--max-w);
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copy {
+            font-size: .8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .footer-social a:hover {
+            border-color: var(--sage);
+            background: var(--sage);
+        }
+
+        .footer-social a svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-muted);
+            transition: fill var(--transition);
+        }
+
+        .footer-social a:hover svg {
+            fill: var(--white);
+        }
+
+        /* ===== WHATSAPP FAB ===== */
+        .whatsapp-fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, .35);
+            transition: all var(--transition);
+            animation: fadeIn .6s .8s both;
+        }
+
+        .whatsapp-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 24px rgba(37, 211, 102, .45);
+        }
+
+        .whatsapp-fab svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--white);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 5rem 2rem 2rem;
+                gap: 1.5rem;
+                box-shadow: -4px 0 24px rgba(0, 0, 0, .08);
+                transition: right var(--transition);
+            }
+
+            #nav-check:checked~.nav-links {
+                right: 0;
+            }
+
+            #nav-check:checked~.nav-overlay {
+                display: block;
+            }
+
+            .nav-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, .3);
+                z-index: -1;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-img {
+                order: -1;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .about-stats {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <a href="#" class="nav-logo">Luiz <span>Riadri</span></a>
+        <input type="checkbox" id="nav-check">
+        <label for="nav-check" class="nav-toggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </label>
+        <label for="nav-check" class="nav-overlay"></label>
+        <ul class="nav-links">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#especialidades">Especialidades</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#livro">Livro</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-tag fade-up">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M12 8v4l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                Atendimento Online
+            </div>
+            <h1 class="fade-up fade-up-d1">Psicologia com<br><strong>propósito e acolhimento</strong></h1>
+            <p class="hero-sub fade-up fade-up-d2">
+                Sou Luiz Riadri, psicólogo clínico especialista em dependência química.
+                Ajudo pessoas a reconstruírem suas vidas com uma abordagem humana e sem julgamentos.
+            </p>
+            <div class="btn-group fade-up fade-up-d3">
+                <a href="#contato" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                    </svg>
+                    Agendar consulta
+                </a>
+                <a href="#sobre" class="btn btn-outline">Conheça meu trabalho</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="sobre">
+        <div class="container about-grid">
+            <div class="about-img">
+                <img src="perfil.jpg" alt="Luiz Riadri – Psicólogo">
+            </div>
+            <div class="about-content">
+                <span class="section-tag">Sobre mim</span>
+                <h2 class="section-title">Quem é <strong>Luiz Riadri</strong></h2>
+                <p>
+                    Psicólogo clínico desde 2011, há mais de uma década acompanho pessoas que desejam superar
+                    vícios — principalmente a dependência química. Trabalho com terapia individual, de casais e
+                    grupos, online para todo o Brasil e exterior.
+                </p>
+                <p>
+                    Minha abordagem é integrativa: combino ferramentas cognitivo-comportamentais, humanistas e
+                    motivacionais para que o paciente encontre seu próximo passo concreto rumo à vida que deseja.
+                    Sou um facilitador da mudança real, sem julgamentos.
+                </p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">13+</span>
+                        <span class="stat-label">Anos de experiência</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Idiomas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALTIES -->
+    <section id="especialidades">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Áreas de atuação</span>
+                <h2 class="section-title">Especialidades <strong>terapêuticas</strong></h2>
+                <p class="section-desc">Atendo diferentes questões emocionais e comportamentais, sempre com escuta ativa
+                    e plano terapêutico individualizado.</p>
+            </div>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <div class="spec-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <h3>Dependência Química</h3>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17.5 2.5a2.121 2.121 0 013 3L12 14l-4 1 1-4 8.5-8.5z" />
+                            <path d="M15 6l3 3" />
+                        </svg>
+                    </div>
+                    <h3>Álcool</h3>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <h3>Ansiedade</h3>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7 7-7z" />
+                        </svg>
+                    </div>
+                    <h3>Depressão</h3>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <h3>Traumas</h3>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                            <path d="M16 3.13a4 4 0 010 7.75" />
+                        </svg>
+                    </div>
+                    <h3>Relações</h3>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 20V10" />
+                            <path d="M12 20V4" />
+                            <path d="M6 20v-6" />
+                        </svg>
+                    </div>
+                    <h3>Burnout</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps" id="como-funciona">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Simples e seguro</span>
+                <h2 class="section-title">Como funciona o <strong>atendimento</strong></h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Contato</h3>
+                    <p>Envie uma mensagem por WhatsApp ou e-mail. Retorno em até 24h para combinarmos o melhor horário.
+                    </p>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Sessão</h3>
+                    <p>Nos encontramos por videoconferência (Zoom, Google Meet ou WhatsApp) num ambiente 100% sigiloso.
+                    </p>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Acompanhamento</h3>
+                    <p>Sessões semanais de 50 minutos com plano terapêutico claro e metas avaliadas a cada etapa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="depoimentos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Relatos</span>
+                <h2 class="section-title">O que dizem os <strong>pacientes</strong></h2>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Pela primeira vez consegui ficar sóbrio por mais de um ano. A abordagem do Luiz foi decisiva
+                    pra eu me entender e reconstruir minha rotina."
+                </p>
+                <span class="testimonial-author">— T. P.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK -->
+    <section class="book" id="livro">
+        <div class="container">
+            <div class="book-grid">
+                <div class="book-cover">
+                    <img src="livro.jpg" alt="Capa do livro Fim dos Vícios">
+                </div>
+                <div class="book-content">
+                    <span class="section-tag">Meu livro</span>
+                    <h2 class="section-title"><strong>Fim dos Vícios</strong></h2>
+                    <p class="book-subtitle">Superação e Prevenção da Adicção através da Consciencioterapia</p>
+                    <div class="book-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>5,0 de 5 estrelas</span>
+                    </div>
+                    <div class="book-meta">
+                        <div class="book-meta-item">
+                            <span class="book-meta-label">Páginas</span>
+                            <span class="book-meta-value">366</span>
+                        </div>
+                        <div class="book-meta-item">
+                            <span class="book-meta-label">Idioma</span>
+                            <span class="book-meta-value">Português</span>
+                        </div>
+                        <div class="book-meta-item">
+                            <span class="book-meta-label">Publicação</span>
+                            <span class="book-meta-value">Abril 2025</span>
+                        </div>
+                    </div>
+                    <p class="book-desc">
+                        Neste livro, compartilho mais de uma década de experiência clínica com dependentes químicos
+                        e apresento a Consciencioterapia — uma abordagem integrativa para compreender, superar e
+                        prevenir a adicção. Um guia prático para quem busca mudança real.
+                    </p>
+                    <div class="btn-group" style="justify-content: flex-start;">
+                        <a href="https://www.amazon.com.br/Fim-dos-V%C3%ADcios-Supera%C3%A7%C3%A3o-Consciencioterapia-ebook/dp/B0F44GDM87"
+                            target="_blank" class="btn btn-amazon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round">
+                                <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+                            </svg>
+                            Comprar na Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contato">
+        <div class="container contact-inner">
+            <span class="section-tag">Entre em contato</span>
+            <h2 class="section-title">Vamos <strong>conversar?</strong></h2>
+            <p class="section-desc" style="margin: 0 auto 2rem;">
+                Tire dúvidas ou agende sua primeira sessão. O primeiro passo é o mais importante.
+            </p>
+            <div class="btn-group">
+                <a href="https://wa.me/5541992650099?text=Olá,%20quero%20agendar%20terapia" target="_blank"
+                    class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.019-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    WhatsApp
+                </a>
+                <a href="mailto:contato@luizriadri.com" class="btn btn-outline">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    E-mail
+                </a>
+            </div>
+            <div class="contact-langs">
+                <span class="lang-badge">Português</span>
+                <span class="lang-badge">Español</span>
+                <span class="lang-badge">English</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-copy">© Luiz Riadri – Psicólogo CRP 08/43127 – Todos os direitos reservados.</p>
+            <div class="footer-social">
+                <a href="https://instagram.com/luizriadri" target="_blank" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163zm0 1.802C9.042 3.965 8.71 3.977 7.433 4.032c-2.43.11-3.483 1.15-3.593 3.593-.056 1.277-.067 1.604-.067 4.375s.011 3.098.067 4.375c.11 2.443 1.163 3.483 3.593 3.593 1.277.056 1.604.067 4.567.067s3.29-.011 4.567-.067c2.43-.11 3.483-1.15 3.593-3.593.056-1.277.067-1.604.067-4.375s-.011-3.098-.067-4.375c-.11-2.443-1.163-3.483-3.593-3.593-1.277-.055-1.604-.067-4.567-.067zM12 6.837c-2.846 0-5.163 2.317-5.163 5.163s2.317 5.163 5.163 5.163 5.163-2.317 5.163-5.163-2.317-5.163-5.163-5.163zm0 8.482c-1.833 0-3.319-1.486-3.319-3.319s1.486-3.319 3.319-3.319 3.319 1.486 3.319 3.319-1.486 3.319-3.319 3.319zm4.332-6.605c-.624 0-1.13.506-1.13 1.13s.506 1.13 1.13 1.13 1.13-.506 1.13-1.13-.506-1.13-1.13-1.13z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FAB -->
+    <a href="https://wa.me/5541992650099?text=Olá,%20quero%20agendar%20terapia" target="_blank" class="whatsapp-fab"
+        aria-label="Enviar mensagem no WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.019-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+</body>
+
+</html>
